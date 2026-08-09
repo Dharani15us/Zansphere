@@ -1,0 +1,36 @@
+{
+  "name": "expense-split-management-system",
+  "version": "1.0.0",
+  "description": "Splitwise-like REST API for managing groups, members, expenses, balances, and settlements using Node.js, Express, and MySQL.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest --runInBand --detectOpenHandles",
+    "db:migrate": "node src/scripts/migrate.js",
+    "db:seed": "node src/scripts/seed.js"
+  },
+  "keywords": [
+    "splitwise",
+    "expense-splitter",
+    "express",
+    "nodejs",
+    "mysql",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "joi": "^17.13.1",
+    "mysql2": "^3.9.8"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^11.0.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.2",
+    "supertest": "^7.0.0"
+  }
+}

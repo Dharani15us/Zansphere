@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZanSplit - Expense Split Management System</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Background Orbs -->
+  <div class="glow-orb glow-1"></div>
+  <div class="glow-orb glow-2"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon-wrapper">
+          <svg class="brand-logo-svg" width="42" height="42" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="luxGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF5C0"/>
+                <stop offset="35%" stop-color="#FCD34D"/>
+                <stop offset="70%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#997A15"/>
+              </linearGradient>
+              <linearGradient id="luxInnerGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.05"/>
+              </linearGradient>
+              <filter id="goldGlowFilter" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+            <rect width="40" height="40" rx="12" fill="url(#luxInnerGlow)" stroke="url(#luxGoldGrad)" stroke-width="1.5"/>
+            <!-- Outer Diamond / Gem -->
+            <path d="M20 6L32 15L20 34L8 15L20 6Z" fill="url(#luxInnerGlow)" stroke="url(#luxGoldGrad)" stroke-width="1.8" filter="url(#goldGlowFilter)"/>
+            <!-- Crown / Split facets -->
+            <path d="M20 6L20 34M8 15L32 15M14 20.5L20 15L26 20.5" stroke="url(#luxGoldGrad)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20" cy="20" r="3" fill="#0B0F17" stroke="url(#luxGoldGrad)" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <span class="brand-title">ZanSplit <span class="brand-badge">LUXURY</span></span>
+      </div>
+
+      <div class="group-selector-wrapper">
+        <select id="groupSelect" class="group-dropdown">
+          <option value="">Loading groups...</option>
+        </select>
+        <button id="btnNewGroup" class="btn btn-primary btn-sm">+ New Group</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app-container">
+
+    <!-- Active Group Banner -->
+    <div class="glass-panel group-hero">
+      <div class="group-info">
+        <h1 id="groupTitle">Select or Create a Group</h1>
+        <p id="groupDescription">Manage expenses, member balances, and optimized settlements seamlessly.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div id="statMembersCount" class="stat-value">0</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-card">
+          <div id="statExpensesCount" class="stat-value">0</div>
+          <div class="stat-label">Expenses</div>
+        </div>
+        <div class="stat-card">
+          <div id="statTotalAmount" class="stat-value">₹0</div>
+          <div class="stat-label">Total Spent</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="expenses">
+        💸 Expenses
+      </button>
+      <button class="tab-btn" data-tab="balances">
+        ⚖️ Balances
+      </button>
+      <button class="tab-btn" data-tab="settlement">
+        🎯 Optimized Settlement
+      </button>
+      <button class="tab-btn" data-tab="members">
+        👥 Members
+      </button>
+    </div>
+
+    <!-- TAB 1: Expenses -->
+    <section id="tab-expenses" class="tab-content active">
+      <div class="section-header">
+        <h2 class="section-title">Group Expenses</h2>
+        <button id="btnAddExpense" class="btn btn-primary">+ Add Expense</button>
+      </div>
+      <div id="expensesList" class="expenses-container">
+        <!-- Expense items injected via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: Balances -->
+    <section id="tab-balances" class="tab-content" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">Member Balances Overview</h2>
+      </div>
+      
+      <div style="margin-bottom: 2rem;">
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem;">Net Balances</h3>
+        <div id="netBalancesList" class="card-grid"></div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1rem;">Individual Debts</h3>
+        <div id="pairwiseBalancesList" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Optimized Settlement -->
+    <section id="tab-settlement" class="tab-content" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">Smart Settlement Optimizer</h2>
+      </div>
+      <div id="settlementList" class="settlements-container">
+        <!-- Settlement items injected via JS -->
+      </div>
+    </section>
+
+    <!-- TAB 4: Members -->
+    <section id="tab-members" class="tab-content" style="display: none;">
+      <div class="section-header">
+        <h2 class="section-title">Group Members</h2>
+        <button id="btnAddMember" class="btn btn-primary">+ Add Member</button>
+      </div>
+      <div id="membersList" class="card-grid">
+        <!-- Members injected via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL 1: Create Group -->
+  <div id="modalGroup" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Group</h3>
+        <button class="close-btn" data-close="modalGroup">&times;</button>
+      </div>
+      <form id="formCreateGroup">
+        <div class="form-group">
+          <label class="form-label">Group Name *</label>
+          <input type="text" id="groupNameInput" class="form-control" placeholder="e.g. Goa Trip 2026, Apartment 4B" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description (Optional)</label>
+          <input type="text" id="groupDescInput" class="form-control" placeholder="Short description of the group">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" data-close="modalGroup">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Group</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Add Member -->
+  <div id="modalMember" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Member to Group</h3>
+        <button class="close-btn" data-close="modalMember">&times;</button>
+      </div>
+      <form id="formAddMember">
+        <div class="form-group">
+          <label class="form-label">Member Name *</label>
+          <input type="text" id="memberNameInput" class="form-control" placeholder="e.g. Alice, Bob" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Member Email *</label>
+          <input type="email" id="memberEmailInput" class="form-control" placeholder="e.g. alice@example.com" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" data-close="modalMember">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Add Expense -->
+  <div id="modalExpense" class="modal-overlay">
+    <div class="modal-content" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3>Add Expense</h3>
+        <button class="close-btn" data-close="modalExpense">&times;</button>
+      </div>
+      <form id="formAddExpense">
+        <div class="form-group">
+          <label class="form-label">Description *</label>
+          <input type="text" id="expenseDescInput" class="form-control" placeholder="e.g. Dinner, Hotel Suite, Groceries" required>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label">Total Amount (₹) *</label>
+            <input type="number" step="0.01" min="0.01" id="expenseAmountInput" class="form-control" placeholder="900.00" required>
+          </div>
+          <div class="form-group" style="flex: 1;">
+            <label class="form-label">Paid By *</label>
+            <select id="expensePayerSelect" class="form-control" required></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Split Type *</label>
+          <div class="split-type-selector">
+            <button type="button" class="split-type-btn active" data-type="equal">Equal (=)</button>
+            <button type="button" class="split-type-btn" data-type="percentage">Percentage (%)</button>
+            <button type="button" class="split-type-btn" data-type="exact">Exact (₹)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Participants & Shares</label>
+          <div id="splitParticipantsContainer" style="background: rgba(15,23,42,0.5); padding: 1rem; border-radius: var(--radius-md); max-height: 200px; overflow-y: auto;">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-secondary" data-close="modalExpense">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- App Script -->
+  <script src="/app.js"></script>
+</body>
+</html>
